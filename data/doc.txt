@@ -1,0 +1,13 @@
+A deploy is three things. Your folder becomes a build, the build becomes a function, and the function gets a URL. Nothing about your code changes on the way there.
+
+The host needs one entry point. A file named index in the api folder that exposes the same app object you built locally. That is the whole contract.
+
+The document goes in with the code. The host's filesystem is read-only apart from a scratch folder, so anything your bot reads has to be in the bundle, not written at runtime.
+
+Prove the mechanics before you pay for anything. The first deploy answers from the document alone, with no model call at all, so nothing can be spent while you check that the wiring works.
+
+What breaks on a host: writing files outside the scratch folder, jobs that run longer than the time limit, and model files too big for the bundle. All three are design decisions, not host bugs.
+
+Your key lives in the host's settings, never in the repository. If it ever lands in a commit, you rotate it, and the old one dies.
+
+The free plan runs your function per request, with a cold start when it has been idle, and a maximum duration. For a bot that answers a question, that is plenty.
