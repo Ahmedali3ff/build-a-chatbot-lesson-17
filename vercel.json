@@ -1,3 +1,7 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+  "rewrites": [
+    { "source": "/health", "destination": "/api/index/health" },
+    { "source": "/ask", "destination": "/api/index/ask" },
+    { "source": "/", "destination": "/api/index" }
+  ]
 }
